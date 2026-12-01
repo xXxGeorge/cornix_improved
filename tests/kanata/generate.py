@@ -6,6 +6,7 @@ the implementation. Run with Python 3, then from zmk/app execute
 `./run-test.sh <absolute-path-to-tests/kanata/generated>`.
 """
 from pathlib import Path
+from itertools import permutations
 
 ROOT = Path(__file__).resolve().parent / "generated"
 
@@ -44,8 +45,8 @@ CASES = {
     # Physical S/D = 14/15; J/K/L = 19/20/21. Letters use USB HID usages.
     "sd-symbol": ([down(14), down(15, 40), up(14), up(15)], tap(0x2D, 2)),
     "ds-symbol": ([down(15), down(14, 40), up(15), up(14)], tap(0x2D, 2)),
-    "jk-symbol": ([down(19), down(20, 40), up(19), up(20)], tap(0x34)),
-    "kl-symbol": ([down(20), down(21, 40), up(20), up(21)], tap(0x34, 2)),
+    "jk-symbol": ([down(19), down(20, 40), up(19), up(20)], tap(0x2E, 2)),
+    "kl-symbol": ([down(20), down(21, 40), up(20), up(21)], tap(0x2D)),
     "typing-idle-protection": (
         [down(1), up(1), down(14), down(15), up(14), up(15)],
         tap(0x14) + [press(0x16), press(0x07), release(0x16), release(0x07)]),
@@ -78,10 +79,10 @@ CASES = {
         [down(14), down(15, 40), up(14), up(15, 30),
          down(19), down(20, 40), up(19), up(20, 30),
          down(20), down(21, 40), up(20), up(21)],
-        tap(0x2D, 2) + tap(0x34) + tap(0x34, 2)),
+        tap(0x2D, 2) + tap(0x2E, 2) + tap(0x2D)),
     "symbol-layer-numbers": (
         [down(42, 240), down(14), down(15, 40), up(14), up(15), up(42)],
-        tap(0x2E)),
+        tap(0x2D, 2)),
     "thumb-escape-tap": ([down(42, 40), up(42)], tap(0x29)),
     "caps-escape-tap": ([down(12, 40), up(12)], tap(0x29)),
     "thumb-backspace": ([down(44, 40), up(44)], tap(0x2A)),
@@ -95,9 +96,9 @@ CASES = {
     "space-roll-remains-text": (
         [down(45, 30), down(1, 30), up(45), up(1)],
         [press(0x2C), press(0x14), release(0x2C), release(0x14)]),
-    "navigation-disables-hrm-combos": (
+    "navigation-jk-plus": (
         [down(12, 240), down(19), down(20, 40), up(19), up(20), up(12)],
-        [press(0x51), press(0x52), release(0x51), release(0x52)]),
+        tap(0x2E, 2)),
     "function-disables-symbol-combos": (
         [down(40, 30), down(35, 30), up(35), up(40, 30), down(2), down(3, 40), up(2), up(3)],
         [press(0x1A), press(0x08), release(0x1A), release(0x08)]),
@@ -109,11 +110,11 @@ CASES = {
         [down(41, 40), up(41), down(42, 40), up(42), down(43, 40), up(43),
          down(44, 40), up(44), down(45, 40), up(45), down(46, 40), up(46)],
         tap(0xE1) + tap(0x29) + tap(0x68) + tap(0x2A) + tap(0x2C) + tap(0xE5)),
-    "symbols-transparent-thumb-taps": (
+    "symbols-thumb-taps": (
         select_layer(34) +
         [down(41, 40), up(41), down(42, 40), up(42), down(43, 40), up(43),
          down(44, 40), up(44), down(45, 40), up(45), down(46, 40), up(46)],
-        tap(0xE1) + tap(0x29) + tap(0x68) + tap(0x2A) + tap(0x2C) + tap(0xE5)),
+        tap(0xE1) + tap(0x29) + tap(0x68) + tap(0x2A) + tap(0xE5) + tap(0xE5)),
     "number-function-release-restores-number": (
         select_layer(19) +
         [down(43, 240), down(13, 30), up(13), up(43, 40), down(19, 30), up(19)],
@@ -140,6 +141,58 @@ CASES = {
         select_layer(18) + [down(1, 30), up(1)],
         tap(0x2A) + tap(0x2A) + tap(0x14)),
 }
+
+
+# Explicit Kanata logical chords: include every ordering of overlapping pairs
+# and triples to catch accidental pair output before a triple is completed.
+CHORDS = [
+    ("we", (2, 3), (0x34, 0), (0x34, 2)),
+    ("er", (3, 4), (0x31, 0), (0x31, 2)),
+    ("wer", (2, 3, 4), (0x28, 0), (0x28, 0)),
+    ("ui", (7, 8), (0x2F, 0), (0x2F, 2)),
+    ("io", (8, 9), (0x30, 0), (0x30, 2)),
+    ("uio", (7, 8, 9), (0x68, 0), (0x68, 0)),
+    ("sd", (14, 15), (0x2D, 2), (0x2D, 2)),
+    ("df", (15, 16), (0x2E, 0), (0x2E, 0)),
+    ("jk", (19, 20), (0x2E, 2), (0x2E, 2)),
+    ("kl", (20, 21), (0x2D, 0), (0x2D, 0)),
+]
+for layer, thumb in [("base", None), ("symbols", 42), ("navigation", 45)]:
+    for name, positions, base_output, layer_output in CHORDS:
+        for index, order in enumerate(permutations(positions)):
+            events = [down(thumb, 240)] if thumb is not None else []
+            events += [down(pos, 40 if i == len(order)-1 else 4)
+                       for i, pos in enumerate(order)]
+            events += [up(pos) for pos in order]
+            if thumb is not None:
+                events += [up(thumb)]
+            CASES[f"{layer}-{name}-order-{index}"] = (
+                events, tap(*(base_output if thumb is None else layer_output)))
+
+CASES.update({
+    "navigation-thumb-space-tap": ([down(45, 40), up(45)], tap(0x2C)),
+    "navigation-thumb-hold": (
+        [down(45, 240), down(18, 40), up(18), up(45)], tap(0x50)),
+    "navigation-thumb-nested-hold": (
+        [down(45, 30), down(18, 30), up(18), up(45)], tap(0x50)),
+    "symbols-navigation-right-thumb-space": (
+        [down(42, 240), down(12, 240), down(45, 40), up(45), up(12), up(42)],
+        tap(0x2C)),
+    "navigation-left-thumb-shift": (
+        [down(45, 240), down(42, 40), up(42), up(45)], tap(0xE1)),
+    "df-held-modifiers": (
+        [down(15), down(16, 320), down(18, 30), up(18), up(15), up(16)],
+        [press(0xE1, explicit=8), press(0x0B), release(0x0B), release(0xE1, explicit=8)]),
+    "navigation-shortcuts": (
+        [down(45, 240), down(25, 40), up(25), down(27, 40), up(27), up(45)],
+        tap(0x1D, 8) + tap(0x06, 8)),
+    "symbols-bottom-brackets": (
+        [down(42, 240)] + [e for pos in (25,26,27,28,32,33)
+                          for e in (down(pos, 40), up(pos))] + [up(42)],
+        tap(0x35, 2) + tap(0x35) + tap(0x2F) + tap(0x30) + tap(0x2F, 2) + tap(0x30, 2)),
+    "removed-windows-selector": (
+        select_layer(33) + [down(1, 40), up(1)], tap(0x14)),
+})
 
 
 def main():

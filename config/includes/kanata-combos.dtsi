@@ -1,68 +1,37 @@
-/* Only explicitly listed layers participate. FN/NAV never inherit combos.
- * First participant release ends a combo: no trailing held modifier after
- * the chord is broken. J+L intentionally remains two independent HRMs.
+/* Logical Cornix positions, undoing Kanata's outward shift.
+ * Overlapping two/three-key top-row combos share the same timeout.
+ * S+F and J+L remain independent HRMs. Release on the first key up.
  */
-#define BASE_COMBO(name, keys, action) \
+#define BASE_COMBO(name, keys, action, term) \
     name { key-positions = <keys>; bindings = <action>; \
-        layers = <BASE WIN>; timeout-ms = <COMBO_TERM>; \
+        layers = <BASE>; timeout-ms = <term>; \
         require-prior-idle-ms = <COMBO_IDLE>; };
-#define SYMBOL_COMBO(name, keys, action) \
+#define LAYER_COMBO(name, keys, action, term) \
     name { key-positions = <keys>; bindings = <action>; \
-        layers = <SYM>; timeout-ms = <COMBO_TERM>; };
+        layers = <SYM NAV>; timeout-ms = <term>; };
 
 / {
     combos {
         compatible = "zmk,combos";
-        BASE_COMBO(bracket_left, RT1 RT2, &kp LBKT)
-        BASE_COMBO(bracket_right, RT2 RT3, &kp RBKT)
-        BASE_COMBO(backslash, LT3 LT2, &kp BSLH)
-        underscore {
-            key-positions = <LM3 LM2>;
-            bindings = <&hc_l LC(LSHFT) UNDER>;
-            layers = <BASE>;
-            timeout-ms = <COMBO_TERM>;
-            require-prior-idle-ms = <COMBO_IDLE>;
-        };
-        underscore_windows {
-            key-positions = <LM3 LM2>;
-            bindings = <&hc_l LG(LSHFT) UNDER>;
-            layers = <WIN>;
-            timeout-ms = <COMBO_TERM>;
-            require-prior-idle-ms = <COMBO_IDLE>;
-        };
-        quote {
-            key-positions = <RM1 RM2>;
-            bindings = <&hc_r RG(RSHFT) SQT>;
-            layers = <BASE>;
-            timeout-ms = <COMBO_TERM>;
-            require-prior-idle-ms = <COMBO_IDLE>;
-        };
-        double_quote {
-            key-positions = <RM2 RM3>;
-            bindings = <&hc_r RC(RSHFT) DQT>;
-            layers = <BASE>;
-            timeout-ms = <COMBO_TERM>;
-            require-prior-idle-ms = <COMBO_IDLE>;
-        };
-        quote_windows {
-            key-positions = <RM1 RM2>;
-            bindings = <&hc_r RC(RSHFT) SQT>;
-            layers = <WIN>;
-            timeout-ms = <COMBO_TERM>;
-            require-prior-idle-ms = <COMBO_IDLE>;
-        };
-        double_quote_windows {
-            key-positions = <RM2 RM3>;
-            bindings = <&hc_r RG(RSHFT) DQT>;
-            layers = <WIN>;
-            timeout-ms = <COMBO_TERM>;
-            require-prior-idle-ms = <COMBO_IDLE>;
-        };
-        SYMBOL_COMBO(brace_left, RT1 RT2, &kp LBRC)
-        SYMBOL_COMBO(brace_right, RT2 RT3, &kp RBRC)
-        SYMBOL_COMBO(pipe, LT3 LT2, &kp PIPE)
-        SYMBOL_COMBO(number_equal, LM3 LM2, &kp EQUAL)
-        SYMBOL_COMBO(number_plus, RM1 RM2, &kp PLUS)
-        SYMBOL_COMBO(number_minus, RM2 RM3, &kp MINUS)
+        BASE_COMBO(quote, LT3 LT2, &kp SQT, BASE_TOP_COMBO_TERM)
+        BASE_COMBO(backslash, LT2 LT1, &kp BSLH, BASE_TOP_COMBO_TERM)
+        BASE_COMBO(enter, LT3 LT2 LT1, &kp RET, BASE_TOP_COMBO_TERM)
+        BASE_COMBO(bracket_left, RT1 RT2, &kp LBKT, BASE_TOP_COMBO_TERM)
+        BASE_COMBO(bracket_right, RT2 RT3, &kp RBKT, BASE_TOP_COMBO_TERM)
+        BASE_COMBO(leader, RT1 RT2 RT3, &kp F13, BASE_TOP_COMBO_TERM)
+        BASE_COMBO(underscore, LM3 LM2, &hc_l LC(LSHFT) UNDER, COMBO_TERM)
+        BASE_COMBO(equal, LM2 LM1, &hc_l LG(LSHFT) EQUAL, COMBO_TERM)
+        BASE_COMBO(plus, RM1 RM2, &hc_r RG(RSHFT) PLUS, COMBO_TERM)
+        BASE_COMBO(minus, RM2 RM3, &hc_r RC(RSHFT) MINUS, COMBO_TERM)
+        LAYER_COMBO(double_quote, LT3 LT2, &kp DQT, LAYER_TOP_COMBO_TERM)
+        LAYER_COMBO(pipe, LT2 LT1, &kp PIPE, LAYER_TOP_COMBO_TERM)
+        LAYER_COMBO(layer_enter, LT3 LT2 LT1, &kp RET, LAYER_TOP_COMBO_TERM)
+        LAYER_COMBO(brace_left, RT1 RT2, &kp LBRC, LAYER_TOP_COMBO_TERM)
+        LAYER_COMBO(brace_right, RT2 RT3, &kp RBRC, LAYER_TOP_COMBO_TERM)
+        LAYER_COMBO(layer_leader, RT1 RT2 RT3, &kp F13, LAYER_TOP_COMBO_TERM)
+        LAYER_COMBO(number_underscore, LM3 LM2, &kp UNDER, COMBO_TERM)
+        LAYER_COMBO(number_equal, LM2 LM1, &kp EQUAL, COMBO_TERM)
+        LAYER_COMBO(number_plus, RM1 RM2, &kp PLUS, COMBO_TERM)
+        LAYER_COMBO(number_minus, RM2 RM3, &kp MINUS, COMBO_TERM)
     };
 };

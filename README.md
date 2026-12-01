@@ -10,10 +10,9 @@
 
 - **左右手 HRM**：字母轻按正常输入，按住作为修饰键；结合输入前空闲保护和按释放位置判定，
 减少连打误触。
-- **双用途 combos**：S+D、J+K、K+L 并击轻按输出符号，单独长按作为复合修饰键。
-- **一致的拇指键**：基础、Windows、Number 和 Symbols 层保持同一组拇指功能。
-- **独立导航与鼠标层**：H/J/K/L 移动光标，W/A/S/D 移动鼠标，支持慢速和两倍速。
-- **Mac / Windows 模式**：切换 Ctrl 与 GUI 的位置，组合修饰键同步调整。
+- **双用途 combos**：S+D、D+F、J+K、K+L 并击轻按输出符号，单独长按作为复合修饰键。
+- **双用途拇指键**：左中 Esc / Symbols，右中 Space / Navigation；Symbols 下右中为 Shift。
+- **独立导航与鼠标层**：H/J/K/L 移动光标，N/M/逗号/句号移动鼠标，支持慢速和两倍速。
 - **双编码器与 RGB**：音量、滚动、静音及播放控制；RGB 显示电量与连接状态。
 
 ## 键位
@@ -24,10 +23,9 @@
 | --- | --- | --- |
 | Base | 默认；BT 层 H | QWERTY、HRM、符号 combos |
 | Number | BT 层 J；底部数字层 tap-dance 键 | 独立数字小键盘及运算符 |
-| Windows | BT 层 M | 交换 S/F、J/L 的 Ctrl 与 GUI |
 | Symbols | 按住左中拇指；BT 层逗号 | 主行数字、上排符号与符号 combos |
 | Function | 按住左手右侧拇指；BT 层句号 | 中排从左到右为 F12、F1–F11 |
-| Navigation | 按住 A 左侧的 Esc 键 | 方向、鼠标、滚轮 |
+| Navigation | 按住右中拇指或 A 左侧的 Esc 键 | 方向、鼠标、滚轮 |
 | Mouse Fast | Navigation 下按住最右中排键 | 鼠标两倍速 |
 | Mouse Fine | Navigation 下按住分号位置 | 精细移动；与快速键同时按住时优先 |
 | Bluetooth | 按住底部 BT 键（位置 40） | 蓝牙设备选择和固定切层 |
@@ -35,7 +33,7 @@
 图中大字为轻按或主要动作，绿色小字为长按动作；`▽` 表示沿当前激活的下层查找绑定，`—` 表示无动作。编号对应固件中的 50 个逻辑位置，包含编码器按压与辅助键；图为位置示意，不按机身尺寸绘制。GUI 在 macOS 上是 Command，在 Windows 上是 Windows 键。
 
 <details>
-<summary>展开全部 9 层键位图</summary>
+<summary>展开全部 8 层键位图</summary>
 
 ![全部键位层](images/keymap/layers.svg)
 
@@ -61,20 +59,37 @@
 | HRM 长按 | 280 ms | 未被其他规则提前判定时，转为修饰键 |
 | 快速重复 | 175 ms | 快速再次按下同一 HRM 时保留字母重复 |
 | HRM 输入前空闲 | 150 ms | 连续打字时优先输出字母 |
-| Combo 窗口 | 18 ms | 组合键两次按下的最大间隔 |
+| 主行 combo 窗口 | 18 ms | SD、DF、JK、KL |
+| Base 上排 combo 窗口 | 22 ms | 双键及三键组合 |
+| Symbols / Navigation 上排窗口 | 25 ms | 双键及三键组合 |
 | 基础层 combo 输入前空闲 | 150 ms | 普通连打后暂时不触发 combo |
 
-实体 Shift 保留，适合连续文字中的即时大写。Windows 模式将 S/F 改为 GUI/Ctrl，J/L 改为 Ctrl/GUI。
+实体 Shift 保留，适合连续文字中的即时大写。Windows 层已移除，BT+M 不再切层。
 
 ### Combos
 
 ![Combos](images/keymap/combos.svg)
 
-基础层的 W+E、U+I、I+O 分别输出反斜杠、左方括号、右方括号。S+D、J+K、K+L 轻按分别为 `_`、`'`、`"`，长按则是图中的双修饰键。
+按 Base 的字母位置识别组合（不沿用普通键盘向外移动后的物理位置）：
 
-组合 HRM 在通过 combo 空闲保护后，不再重复应用一次空闲保护。任一参与键释放，就释放整个组合的修饰键。J+L 保留为两个独立 HRM，不定义 combo。连续使用共享 K 的组合时，先完整释放上一组按键。
+| 组合 | Base 轻按 | Base 长按 | Symbols / Navigation |
+| --- | --- | --- | --- |
+| W+E | `'` | 同轻按 | `"` |
+| E+R | `\` | 同轻按 | `\|` |
+| W+E+R | Enter | 同轻按 | Enter |
+| U+I | `[` | 同轻按 | `{` |
+| I+O | `]` | 同轻按 | `}` |
+| U+I+O | F13 | 同轻按 | F13 |
+| S+D | `_` | Ctrl+Shift | `_` |
+| D+F | `=` | GUI+Shift | `=` |
+| J+K | `+` | GUI+Shift | `+` |
+| K+L | `-` | Ctrl+Shift | `-` |
 
-Symbols 层的 combos 不设置空闲保护：主动进入该层即可连续输入符号。因此 18 ms 内重叠按下数字 2+3、7+8、8+9，也会分别得到 `=`、`+`、`-`。其他层不启用 combos。
+组合 HRM 在通过 combo 空闲保护后，不再重复应用一次空闲保护。任一参与键释放，就释放整个组合的修饰键。S+F、J+L 保留为独立 HRM，不定义 combo。共享按键的组合需完整释放后再输入下一组。
+
+Symbols 和 Navigation 的 combos 不设置空闲保护，其他层不启用 combos。三键组合必须在各层的上排窗口内全部按下。
+
+同步以本机 `~/.config/kanata/kanata.kbd` 的 Base、Symbols、Navigation 为准，仅转换字母区及左右中间拇指。保留 Cornix 外侧列、其他拇指和独有层。Kanata 的按键历史判断、修饰键激活时动态绕过空闲保护，仍不等同于当前 ZMK 的固定空闲保护规则。
 
 ### 拇指、导航与鼠标
 
@@ -83,23 +98,23 @@ Symbols 层的 combos 不设置空闲保护：主动进入该层即可连续输�
 | 手侧 | 左侧 | 中间 | 右侧 |
 | --- | --- | --- | --- |
 | 左手 | Left Shift | 轻按 Esc / 按住 Symbols | 轻按 F13 / 按住 Function |
-| 右手 | Backspace | Space | Right Shift |
+| 右手 | Backspace | 轻按 Space / 按住 Navigation | Right Shift |
 
-A 左侧的键为轻按 Esc、按住 Navigation。分号右侧为 Enter，Symbols 层该位置改为 F13。Symbols 的拇指使用透明绑定，继承下层功能；双击 Backspace 仍是两次删除。
+A 左侧的键为轻按 Esc、按住 Navigation。分号右侧为 Enter，Symbols 层该位置改为 F13。Symbols 下右中拇指为 Right Shift，Navigation 下左中拇指为 Left Shift；其余拇指保留原绑定。Number 层右中拇指仍为普通 Space。双击 Backspace 仍是两次删除。
 
 Navigation 中：
 
-- H/J/K/L：左、下、上、右。
-- W/A/S/D：鼠标上、左、下、右。
-- Space / I：鼠标左键 / 右键。
-- Q/E：向下 / 向上滚动；U/O：向左 / 向右滚动。
-- 分号位置：精细移动；其右侧键：两倍速，精细移动优先。
+- H/J/K/L：左、下、上、右；Y/U/I/O：Home、Page Down、Page Up、End。
+- Q / A：Shift+Tab / Tab；Z/X/C/V：Command+Z/X/C/V。
+- W / R：鼠标右键 / 左键；E / D：向下 / 向上滚动；S/F：向左 / 向右滚动。
+- N/M/逗号/句号：鼠标左、下、上、右。
+- 分号位置及其右侧键仍进入原有 Mouse Fine / Mouse Fast 层。这两个独有层保留旧的 W/A/S/D 鼠标布局，未随 Navigation 改动。
 
 默认鼠标垂直速度为 800、水平速度为 1200 HID 单位/秒；精细模式两轴约 200 单位/秒，滚轮约 33 单位/秒。实际光标距离还受系统加速设置影响。左编码器旋转调节音量，右编码器旋转滚动；基础层按压分别为静音和播放/暂停。
 
 ### 蓝牙与主层切换
 
-按住 BT 键（位置 40）：左侧位置 38、24、12 分别选择蓝牙 0、1、2；右侧 H/J/M/逗号/句号分别切到 Base、Number、Windows、Symbols、Function。使用这些固定入口切层后，可通过 BT+H 回到 Base。
+按住 BT 键（位置 40）：左侧位置 38、24、12 分别选择蓝牙 0、1、2；右侧 H/J/逗号/句号分别切到 Base、Number、Symbols、Function。使用这些固定入口切层后，可通过 BT+H 回到 Base。
 
 如果电脑仍在运行 Kanata，应按设备名排除 Cornix，避免固件输出被再次映射：
 

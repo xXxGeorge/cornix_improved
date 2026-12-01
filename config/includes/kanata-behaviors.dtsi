@@ -51,6 +51,15 @@
             flavor = "hold-preferred";
             tapping-term-ms = <200>;
         };
+        /* Kanata tap-hold-release: rolling Space stays text; a nested
+         * press/release or 200 ms hold activates Navigation. */
+        nav_space: navigation_space {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            bindings = <&mo>, <&kp>;
+            flavor = "balanced";
+            tapping-term-ms = <200>;
+        };
         nav_esc: navigation_escape {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;

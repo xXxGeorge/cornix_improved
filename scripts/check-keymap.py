@@ -19,7 +19,7 @@ count = len(re.findall(r"\bRC\(", mapping))
 assert count == 50, f"Review migration: physical layout now has {count} positions"
 
 layers = re.findall(r"layer(\d+)\s*\{(.*?)\n\s*\};", keymap, re.S)
-assert [int(n) for n, _ in layers] == list(range(9))
+assert [int(n) for n, _ in layers] == list(range(8))
 for number, body in layers:
     bindings = re.search(r"\bbindings\s*=\s*<(.*?)>;", body, re.S).group(1)
     assert bindings.count("&") == count, f"Layer {number} has wrong binding count"
@@ -32,8 +32,9 @@ assert all(0 <= value < count for value in labels.values()), "Position outside t
 assert [labels[k] for k in ['LM3','LM2','RM1','RM2','RM3']] == [14,15,19,20,21]
 
 combos = (ROOT / "config/includes/kanata-combos.dtsi").read_text()
+assert not re.search(r'\bWIN\b', keymap + combos), 'Windows layer was removed'
 assert 'slow-release;' not in combos, "Review release tests before enabling slow-release"
 assert 'RM1 RM3' not in combos, "J+L must retain normal HRM/letter ordering"
-assert not re.search(r'layers\s*=\s*<[^>]*\b(?:FN|NAV|BT)\b', combos)
+assert not re.search(r'layers\s*=\s*<[^>]*\b(?:FN|BT)\b', combos)
 assert 'zmk-helpers' not in keymap, "Native keymap should not require helper macros"
 print(f"Checked {len(layers)} layers, {count} positions, and combo scope invariants")
