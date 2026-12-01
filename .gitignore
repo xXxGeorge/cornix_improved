@@ -6,6 +6,7 @@ result
 .build
 target
 *.zip
+.DS_Store
 
 firmware
 
