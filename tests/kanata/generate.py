@@ -111,20 +111,20 @@ CASES = {
          down(44, 40), up(44), down(45, 40), up(45), down(46, 40), up(46)],
         tap(0xE1) + tap(0x29) + tap(0x68) + tap(0x2A) + tap(0x2C) + tap(0xE5)),
     "symbols-thumb-taps": (
-        select_layer(34) +
+        select_layer(33) +
         [down(41, 40), up(41), down(42, 40), up(42), down(43, 40), up(43),
          down(44, 40), up(44), down(45, 40), up(45), down(46, 40), up(46)],
         tap(0xE1) + tap(0x29) + tap(0x68) + tap(0x2A) + tap(0xE5) + tap(0xE5)),
-    "number-function-release-restores-number": (
+    "number-priority-over-function": (
         select_layer(19) +
         [down(43, 240), down(13, 30), up(13), up(43, 40), down(19, 30), up(19)],
-        tap(0x3A) + tap(0x5C)),  # F1, keypad 4
-    "number-symbols-release-restores-number": (
+        tap(0x2D, 2) + tap(0x5C)),  # Number stays above Function
+    "number-priority-over-symbols": (
         select_layer(19) +
         [down(42, 240), down(13, 30), up(13), up(42, 40), down(19, 30), up(19)],
-        tap(0x1E) + tap(0x5C)),  # 1, keypad 4
+        tap(0x2D, 2) + tap(0x5C)),  # Number stays above Symbols
     "symbols-function-release-restores-symbols": (
-        select_layer(34) +
+        select_layer(33) +
         [down(43, 240), down(13, 30), up(13), up(43, 40), down(13, 30), up(13)],
         tap(0x3A) + tap(0x1E)),
     "symbols-released-before-function": (
@@ -136,7 +136,7 @@ CASES = {
          down(13, 30), up(13), up(42, 40), down(1, 30), up(1)],
         tap(0x3A) + tap(0x1E) + tap(0x14)),  # FN -> Symbols -> Base
     "symbols-backspace-double-tap-no-caps-word": (
-        select_layer(34) +
+        select_layer(33) +
         [down(44, 30), up(44, 30), down(44, 30), up(44, 40)] +
         select_layer(18) + [down(1, 30), up(1)],
         tap(0x2A) + tap(0x2A) + tap(0x14)),
@@ -170,6 +170,18 @@ for layer, thumb in [("base", None), ("symbols", 42), ("navigation", 45)]:
                 events, tap(*(base_output if thumb is None else layer_output)))
 
 CASES.update({
+    "bluetooth-navigation-selector": (
+        select_layer(34) + [down(18, 40), up(18)], tap(0x50)),
+    "fine-navigation-and-release": (
+        [down(45, 240), down(36, 40), down(18, 40), up(18),
+         up(36), down(18, 40), up(18), up(45), down(36, 40), up(36)],
+        tap(0x50) + tap(0x50) + tap(0x38)),
+    "fine-release-navigation-first": (
+        [down(45, 240), down(36, 40), up(45), down(18, 40), up(18),
+         up(36), down(1, 40), up(1)], tap(0x50) + tap(0x14)),
+    "fine-bluetooth-exit": (
+        select_layer(34) + [down(36, 40)] + select_layer(18) +
+        [up(36), down(1, 40), up(1)], tap(0x14)),
     "navigation-thumb-space-tap": ([down(45, 40), up(45)], tap(0x2C)),
     "navigation-thumb-hold": (
         [down(45, 240), down(18, 40), up(18), up(45)], tap(0x50)),
@@ -190,9 +202,23 @@ CASES.update({
         [down(42, 240)] + [e for pos in (25,26,27,28,32,33)
                           for e in (down(pos, 40), up(pos))] + [up(42)],
         tap(0x35, 2) + tap(0x35) + tap(0x2F) + tap(0x30) + tap(0x2F, 2) + tap(0x30, 2)),
-    "removed-windows-selector": (
-        select_layer(33) + [down(1, 40), up(1)], tap(0x14)),
+    "bluetooth-symbols-selector": (
+        select_layer(33) + [down(1, 40), up(1)], tap(0x1E, 2)),
 })
+
+
+# Right encoder press is position 31. Enter layers using production controls.
+for name, prefix, suffix, code in [
+    ("base", [], [], 0x27),
+    ("symbols", select_layer(33), [], 0x1E),
+    ("navigation", select_layer(34), [], 0x1F),
+    ("function", select_layer(35), [], 0x20),
+    ("number", select_layer(19), [], 0x21),
+    ("fine", select_layer(34) + [down(36, 40)], [up(36)], 0x22),
+    ("bluetooth", [down(40, 40)], [up(40)], 0x23),
+]:
+    CASES[f"right-encoder-{name}"] = (
+        prefix + [down(31, 40), up(31)] + suffix, tap(code))
 
 
 def main():

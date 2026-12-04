@@ -12,8 +12,8 @@
 减少连打误触。
 - **双用途 combos**：S+D、D+F、J+K、K+L 并击轻按输出符号，单独长按作为复合修饰键。
 - **双用途拇指键**：左中 Esc / Symbols，右中 Space / Navigation；Symbols 下右中为 Shift。
-- **独立导航与鼠标层**：H/J/K/L 移动光标，N/M/逗号/句号移动鼠标，支持慢速和两倍速。
-- **双编码器与 RGB**：音量、滚动、静音及播放控制；RGB 显示电量与连接状态。
+- **独立导航与鼠标层**：H/J/K/L 移动光标，N/M/逗号/句号移动鼠标，支持按住 `/` 精细移动。
+- **双编码器与 RGB**：音量、滚动、静音及层编号输出；RGB 显示电量与连接状态。
 
 ## 键位
 
@@ -21,19 +21,20 @@
 
 | 层 | 进入方式 | 内容 |
 | --- | --- | --- |
-| Base | 默认；BT 层 H | QWERTY、HRM、符号 combos |
-| Number | BT 层 J；底部数字层 tap-dance 键 | 独立数字小键盘及运算符 |
-| Symbols | 按住左中拇指；BT 层逗号 | 主行数字、上排符号与符号 combos |
-| Function | 按住左手右侧拇指；BT 层句号 | 中排从左到右为 F12、F1–F11 |
-| Navigation | 按住右中拇指或 A 左侧的 Esc 键 | 方向、鼠标、滚轮 |
-| Mouse Fast | Navigation 下按住最右中排键 | 鼠标两倍速 |
-| Mouse Fine | Navigation 下按住分号位置 | 精细移动；与快速键同时按住时优先 |
-| Bluetooth | 按住底部 BT 键（位置 40） | 蓝牙设备选择和固定切层 |
+| 0 · Base | 默认；BT+H | QWERTY、HRM、符号 combos |
+| 1 · Symbols | 左中拇指长按；BT+M | 主行数字、上排符号与符号 combos |
+| 2 · Navigation | 右中拇指或 A 左侧 Esc 长按；BT+逗号 | 方向、鼠标、滚轮 |
+| 3 · Function | 左手右侧拇指长按；BT+句号 | 中排 F12、F1–F11 |
+| 4 · Number | BT+J；底部数字层 tap-dance 键 | 独立数字小键盘及运算符 |
+| 5 · Mouse Fine | Navigation 下按住 `/` | 同 Navigation 布局，减慢指针移动 |
+| 6 · Bluetooth and Layers | 按住底部 BT 键（位置 40） | 蓝牙选择和固定切层，最高优先级 |
+
+ZMK 按层编号从高到低查找绑定。Number 激活时会覆盖较低的 Function、Navigation、Symbols，即使按住它们的入口；使用 BT 层直接切换即可退出 Number。Mouse Fine 保持 Navigation 的单键布局，不启用 combos；松开 `/` 返回此前的层。
 
 图中大字为轻按或主要动作，绿色小字为长按动作；`▽` 表示沿当前激活的下层查找绑定，`—` 表示无动作。编号对应固件中的 50 个逻辑位置，包含编码器按压与辅助键；图为位置示意，不按机身尺寸绘制。GUI 在 macOS 上是 Command，在 Windows 上是 Windows 键。
 
 <details>
-<summary>展开全部 8 层键位图</summary>
+<summary>展开全部 7 层键位图</summary>
 
 ![全部键位层](images/keymap/layers.svg)
 
@@ -64,7 +65,7 @@
 | Symbols / Navigation 上排窗口 | 25 ms | 双键及三键组合 |
 | 基础层 combo 输入前空闲 | 150 ms | 普通连打后暂时不触发 combo |
 
-实体 Shift 保留，适合连续文字中的即时大写。Windows 层已移除，BT+M 不再切层。
+实体 Shift 保留，适合连续文字中的即时大写。Windows 层已移除。
 
 ### Combos
 
@@ -108,13 +109,17 @@ Navigation 中：
 - Q / A：Shift+Tab / Tab；Z/X/C/V：Command+Z/X/C/V。
 - W / R：鼠标右键 / 左键；E / D：向下 / 向上滚动；S/F：向左 / 向右滚动。
 - N/M/逗号/句号：鼠标左、下、上、右。
-- 分号位置及其右侧键仍进入原有 Mouse Fine / Mouse Fast 层。这两个独有层保留旧的 W/A/S/D 鼠标布局，未随 Navigation 改动。
+- 按住 `/`：精细移动，N/M/逗号/句号位置不变；鼠标点击和滚轮仍在原位置。分号及 Enter 位置恢复透传，Mouse Fast 已移除。
 
-默认鼠标垂直速度为 800、水平速度为 1200 HID 单位/秒；精细模式两轴约 200 单位/秒，滚轮约 33 单位/秒。实际光标距离还受系统加速设置影响。左编码器旋转调节音量，右编码器旋转滚动；基础层按压分别为静音和播放/暂停。
+指针使用无加速、无额外延迟的 10 ms 周期：水平每次 12、垂直每次 8 个 HID 单位，对应 Kanata 的 12/8 per 10 ms。精细模式两轴均为每 10 ms 2 个单位，保留原有精细速度。
+
+键盘滚轮独立使用 90 ms 周期，每次输出 3 个滚轮单位，平均约 33.33 单位/秒；使用原生 two-axis 行为及 1/3 输入缩放，避免整数速度 33 带来的节奏误差。指针与滚轮均为恒速，长按不加速。ZMK 定时任务、蓝牙传输、操作系统加速及 Kanata 的系统事件接口仍会带来差异，不能保证屏幕像素距离完全一致；短于一个输出周期的按住可能没有输出。参见 [ZMK 鼠标行为](https://zmk.dev/docs/keymaps/behaviors/mouse-emulation)。
+
+左编码器旋转调节音量，右编码器保持原来的滚动行为与速度；左编码器基础层按压为静音；右编码器按压输出当前最高激活层的编号：Base `0`、Symbols `1`、Navigation `2`、Function `3`、Number `4`、Mouse Fine `5`、Bluetooth `6`（普通数字键，受当前 Shift 等修饰键影响）。
 
 ### 蓝牙与主层切换
 
-按住 BT 键（位置 40）：左侧位置 38、24、12 分别选择蓝牙 0、1、2；右侧 H/J/逗号/句号分别切到 Base、Number、Symbols、Function。使用这些固定入口切层后，可通过 BT+H 回到 Base。
+按住 BT 键（位置 40）：左侧位置 38、24、12 分别选择蓝牙 0、1、2；右侧 H/J/M/逗号/句号分别切到 Base、Number、Symbols、Navigation、Function。使用这些固定入口切层后，可通过 BT+H 回到 Base。
 
 如果电脑仍在运行 Kanata，应按设备名排除 Cornix，避免固件输出被再次映射：
 

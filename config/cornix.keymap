@@ -15,6 +15,8 @@
  * HID/OS pointer acceleration can still change the observed pixel distance.
  */
 &mmv {
+    trigger-period-ms = <10>;
+    delay-ms = <0>;
     time-to-max-speed-ms = <0>;
     acceleration-exponent = <0>;
 };
@@ -23,22 +25,33 @@
     acceleration-exponent = <0>;
 };
 &mmv_input_listener {
-    /* First match wins: fine overrides fast, regardless of press order.
-     * 800 * 1/4 = 200 and 1200 * 1/6 = 200 approximate Kanata's
-     * separately rounded 2 px/10 ms on both axes at 20% speed.
-     */
+    /* Fine movement: 2 units per 10 ms on each axis. */
     fine {
         layers = <MOUSE_FINE>;
         input-processors = <&zip_x_scaler 1 6>, <&zip_y_scaler 1 4>;
     };
-    fast {
-        layers = <MOUSE_FAST>;
-        input-processors = <&zip_xy_scaler 2 1>;
-    };
 };
 
 / {
+    /* Separate key scrolling from the encoder's existing &msc behavior.
+     * 100 units/s * 90 ms = 9; scale by 1/3 for exactly 3 per tick.
+     */
+    kanata_scroll_listener {
+        compatible = "zmk,input-listener";
+        device = <&kscroll>;
+        input-processors = <&zip_scroll_scaler 1 3>;
+    };
     behaviors {
+        kscroll: kanata_scroll {
+            compatible = "zmk,behavior-input-two-axis";
+            #binding-cells = <1>;
+            x-input-code = <INPUT_REL_HWHEEL>;
+            y-input-code = <INPUT_REL_WHEEL>;
+            trigger-period-ms = <90>;
+            delay-ms = <0>;
+            time-to-max-speed-ms = <0>;
+            acceleration-exponent = <0>;
+        };
         scroll_y: scroll_y {
             compatible = "zmk,behavior-sensor-rotate";
             #sensor-binding-cells = <0>;
@@ -52,29 +65,28 @@
             bindings = <
                 &kp TAB                  &kp Q                    &kp W                    &kp E                    &kp R                    &kp T                    &kp Y                    &kp U                    &kp I                    &kp O                    &kp P                    &kp BSPC
                 &nav_esc NAV ESC         &hm_l LALT A             &hm_l LCTRL S            &hm_l LSHFT D            &hm_l LGUI F             &kp G                    &kp H                    &hm_r RGUI J             &hm_r RSHFT K            &hm_r RCTRL L            &hm_r RALT SEMI          &kp RET
-                &kp LSHFT                &kp Z                    &kp X                    &kp C                    &kp V                    &kp B                    &kp K_MUTE               &kp C_PP                 &kp N                    &kp M                    &kp COMMA                &kp DOT                  &kp FSLH                 &kp RSHFT
+                &kp LSHFT                &kp Z                    &kp X                    &kp C                    &kp V                    &kp B                    &kp K_MUTE               &kp N0                 &kp N                    &kp M                    &kp COMMA                &kp DOT                  &kp FSLH                 &kp RSHFT
                 &kp LCTRL                &td_num                  &mo BT                   &kp LSHFT                &sym_esc SYM ESC         &func_f13 FN F13         &kp BSPC                 &nav_space NAV SPACE     &kp RSHFT                &kp LEFT                 &kp DOWN                 &kp RIGHT
             >;
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &scroll_y>;
         };
         layer1 {
-            display-name = "Number";
-            bindings = <
-                &none                &none                &none                &none                &none                &none                &kp LS(N2)           &kp KP_N7            &kp KP_N8            &kp KP_N9            &none                &none
-                &nav_esc NAV ESC     &kp LS(MINUS)        &kp MINUS            &kp LS(EQUAL)        &kp EQUAL            &none                &kp KP_N0            &kp KP_NUMBER_4      &kp KP_NUMBER_5      &kp KP_N6            &kp DOT              &none
-                &none                &none                &none                &none                &none                &none                &kp K_MUTE           &kp KP_NUMBER_4      &kp LS(MINUS)        &kp KP_N1            &kp KP_N2            &kp KP_N3            &none                &none
-                &none                &none                &mo BT               &kp LSHFT            &sym_esc SYM ESC     &func_f13 FN F13              &kp BSPC              &kp SPACE            &kp RSHFT            &none                &none                &none
-            >;
-
-            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &scroll_y>;
-        };
-        layer2 {
             display-name = "Symbols";
             bindings = <
                 &kp TILDE                &kp EXCL                 &kp AT                   &kp HASH                 &kp DLLR                 &kp PRCNT                &kp CARET                &kp AMPS                 &kp ASTERISK             &kp LPAR                 &kp RPAR                 &trans
                 &nav_esc NAV ESC         &kp N1                   &kp N2                   &kp N3                   &kp N4                   &kp N5                   &kp N6                   &kp N7                   &kp N8                   &kp N9                   &kp N0                   &kp F13
-                &kp GRAVE                &kp TILDE                &kp GRAVE                &kp LBKT                 &kp RBKT                 &kp DQT                  &trans                   &trans                   &kp LBRC                 &kp RBRC                 &kp COMMA                &kp DOT                  &kp FSLH                 &trans
+                &kp GRAVE                &kp TILDE                &kp GRAVE                &kp LBKT                 &kp RBKT                 &kp DQT                  &trans                   &kp N1                   &kp LBRC                 &kp RBRC                 &kp COMMA                &kp DOT                  &kp FSLH                 &trans
                 &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &kp RSHFT                &trans                   &trans                   &trans                   &trans
+            >;
+            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &scroll_y>;
+        };
+        layer2 {
+            display-name = "Navigation";
+            bindings = <
+                &trans                   &kp LS(TAB)              &mkp MB2                 &kscroll MOVE_Y(-100)    &mkp MB1                 &trans                   &kp HOME                 &kp PG_DN                &kp PG_UP                &kp END                  &trans                   &trans
+                &trans                   &kp TAB                  &kscroll MOVE_X(-100)    &kscroll MOVE_Y(100)     &kscroll MOVE_X(100)     &trans                   &kp LEFT                 &kp DOWN                 &kp UP                   &kp RIGHT                &trans                   &trans
+                &trans                   &kp LG(Z)                &kp LG(X)                &kp LG(C)                &kp LG(V)                &trans                   &trans                   &kp N2                   &mmv MOVE_X(-1200)       &mmv MOVE_Y(800)         &mmv MOVE_Y(-800)        &mmv MOVE_X(1200)        &mo MOUSE_FINE           &trans
+                &trans                   &trans                   &trans                   &trans                   &kp LSHFT                &trans                   &trans                   &nav_space NAV SPACE     &trans                   &trans                   &trans                   &trans
             >;
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &scroll_y>;
         };
@@ -83,47 +95,38 @@
             bindings = <
                 &trans               &trans               &trans               &trans               &trans               &trans               &trans               &trans               &trans               &trans               &trans               &trans
                 &kp F12              &kp F1               &kp F2               &kp F3               &kp F4               &kp F5               &kp F6               &kp F7               &kp F8               &kp F9               &kp F10              &kp F11
-                &trans               &trans               &trans               &trans               &trans               &trans               &trans               &trans               &trans               &trans               &trans               &trans               &trans               &trans
+                &trans               &trans               &trans               &trans               &trans               &trans               &trans               &kp N3               &trans               &trans               &trans               &trans               &trans               &trans
                 &trans               &trans               &trans               &trans               &trans               &trans               &trans               &trans               &trans               &trans               &trans               &trans
             >;
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &scroll_y>;
         };
         layer4 {
-            display-name = "Navigation";
+            display-name = "Number";
             bindings = <
-                &trans                   &kp LS(TAB)              &mkp MB2                 &msc MOVE_Y(-33)         &mkp MB1                 &trans                   &kp HOME                 &kp PG_DN                &kp PG_UP                &kp END                  &trans                   &trans
-                &trans                   &kp TAB                  &msc MOVE_X(-33)         &msc MOVE_Y(33)          &msc MOVE_X(33)          &trans                   &kp LEFT                 &kp DOWN                 &kp UP                   &kp RIGHT                &mo MOUSE_FINE           &mo MOUSE_FAST
-                &trans                   &kp LG(Z)                &kp LG(X)                &kp LG(C)                &kp LG(V)                &trans                   &trans                   &trans                   &mmv MOVE_X(-1200)       &mmv MOVE_Y(800)         &mmv MOVE_Y(-800)        &mmv MOVE_X(1200)        &trans                   &trans
-                &trans                   &trans                   &trans                   &trans                   &kp LSHFT                &trans                   &trans                   &nav_space NAV SPACE                   &trans                   &trans                   &trans                   &trans
+                &none                &none                &none                &none                &none                &none                &kp LS(N2)           &kp KP_N7            &kp KP_N8            &kp KP_N9            &none                &none
+                &nav_esc NAV ESC     &kp LS(MINUS)        &kp MINUS            &kp LS(EQUAL)        &kp EQUAL            &none                &kp KP_N0            &kp KP_NUMBER_4      &kp KP_NUMBER_5      &kp KP_N6            &kp DOT              &none
+                &none                &none                &none                &none                &none                &none                &kp K_MUTE           &kp N4      &kp LS(MINUS)        &kp KP_N1            &kp KP_N2            &kp KP_N3            &none                &none
+                &none                &none                &mo BT               &kp LSHFT            &sym_esc SYM ESC     &func_f13 FN F13              &kp BSPC              &kp SPACE            &kp RSHFT            &none                &none                &none
             >;
+
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &scroll_y>;
         };
         layer5 {
-            display-name = "Mouse Fast";
+            display-name = "Mouse Fine";
             bindings = <
-                &trans               &msc MOVE_Y(-33)     &mmv MOVE_Y(-800)    &msc MOVE_Y(33)      &trans               &trans               &trans               &msc MOVE_X(-33)     &mkp MB2             &msc MOVE_X(33)      &trans               &trans
-                &trans               &mmv MOVE_X(-1200)   &mmv MOVE_Y(800)     &mmv MOVE_X(1200)    &trans               &trans               &kp LEFT             &kp DOWN             &kp UP               &kp RIGHT            &mo MOUSE_FINE       &mo MOUSE_FAST
-                &trans               &trans               &trans               &trans               &trans               &trans               &trans               &trans               &trans               &trans               &trans               &trans               &trans               &trans
-                &trans               &trans               &trans               &trans               &trans               &trans               &trans               &mkp MB1             &trans               &trans               &trans               &trans
+                &trans                   &kp LS(TAB)              &mkp MB2                 &kscroll MOVE_Y(-100)    &mkp MB1                 &trans                   &kp HOME                 &kp PG_DN                &kp PG_UP                &kp END                  &trans                   &trans
+                &trans                   &kp TAB                  &kscroll MOVE_X(-100)    &kscroll MOVE_Y(100)     &kscroll MOVE_X(100)     &trans                   &kp LEFT                 &kp DOWN                 &kp UP                   &kp RIGHT                &trans                   &trans
+                &trans                   &kp LG(Z)                &kp LG(X)                &kp LG(C)                &kp LG(V)                &trans                   &trans                   &kp N5                   &mmv MOVE_X(-1200)       &mmv MOVE_Y(800)         &mmv MOVE_Y(-800)        &mmv MOVE_X(1200)        &mo MOUSE_FINE           &trans
+                &trans                   &trans                   &trans                   &trans                   &kp LSHFT                &trans                   &trans                   &nav_space NAV SPACE     &trans                   &trans                   &trans                   &trans
             >;
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &scroll_y>;
         };
         layer6 {
-            display-name = "Mouse Fine";
-            bindings = <
-                &trans               &msc MOVE_Y(-33)     &mmv MOVE_Y(-800)    &msc MOVE_Y(33)      &trans               &trans               &trans               &msc MOVE_X(-33)     &mkp MB2             &msc MOVE_X(33)      &trans               &trans
-                &trans               &mmv MOVE_X(-1200)   &mmv MOVE_Y(800)     &mmv MOVE_X(1200)    &trans               &trans               &kp LEFT             &kp DOWN             &kp UP               &kp RIGHT            &mo MOUSE_FINE       &mo MOUSE_FAST
-                &trans               &trans               &trans               &trans               &trans               &trans               &trans               &trans               &trans               &trans               &trans               &trans               &trans               &trans
-                &trans               &trans               &trans               &trans               &trans               &trans               &trans               &mkp MB1             &trans               &trans               &trans               &trans
-            >;
-            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &scroll_y>;
-        };
-        layer7 {
             display-name = "Bluetooth and Layers";
             bindings = <
                 &none                    &none                    &none                    &none                    &none                    &none                    &none                    &none                    &none                    &none                    &none                    &none
                 &bt BT_SEL 2             &none                    &none                    &none                    &none                    &none                    &to BASE                 &to NUM                  &none                    &none                    &none                    &none
-                &bt BT_SEL 1             &none                    &none                    &none                    &none                    &none                    &kp K_MUTE               &kp KP_N9                &none                    &none                    &to SYM                  &to FN                   &none                    &none
+                &bt BT_SEL 1             &none                    &none                    &none                    &none                    &none                    &kp K_MUTE               &kp N6                &none                    &to SYM                  &to NAV                  &to FN                   &none                    &none
                 &bt BT_SEL 0             &none                    &mo BT                   &none                    &none                    &none                    &none                    &none                    &none                    &none                    &none                    &none
             >;
 

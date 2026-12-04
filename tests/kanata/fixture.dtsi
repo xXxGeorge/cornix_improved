@@ -13,14 +13,13 @@
 &{/keymap/layer3} { /delete-property/ sensor-bindings; };
 &{/keymap/layer4} { /delete-property/ sensor-bindings; };
 &{/keymap/layer5} { /delete-property/ sensor-bindings; };
-&{/keymap/layer6} { /delete-property/ sensor-bindings; };
-&{/keymap/layer7} {
+&{/keymap/layer6} {
     /delete-property/ sensor-bindings;
     // Preserve real layer switching; neutralize only radio operations.
     bindings = <
         &none &none &none &none &none &none &none &none &none &none &none &none
         &none &none &none &none &none &none &to BASE &to NUM &none &none &none &none
-        &none &none &none &none &none &none &kp K_MUTE &kp KP_N9 &none &none &to SYM &to FN &none &none
+        &none &none &none &none &none &none &kp K_MUTE &kp N6 &none &to SYM &to NAV &to FN &none &none
         &none &none &mo BT &none &none &none &none &none &none &none &none &none
     >;
 };
