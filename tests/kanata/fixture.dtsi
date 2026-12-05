@@ -14,13 +14,15 @@
 &{/keymap/layer4} { /delete-property/ sensor-bindings; };
 &{/keymap/layer5} { /delete-property/ sensor-bindings; };
 &{/keymap/layer6} { /delete-property/ sensor-bindings; };
-&{/keymap/layer7} {
+&{/keymap/layer7} { /delete-property/ sensor-bindings; };
+&{/keymap/layer8} { /delete-property/ sensor-bindings; };
+&{/keymap/layer9} {
     /delete-property/ sensor-bindings;
-    // Preserve real layer switching; neutralize only radio operations.
+    // The simulator has no radio. Preserve all production layer selectors.
     bindings = <
-        &none &none &none &none &none &none &none &none &none &none &none &none
-        &none &none &none &none &none &none &to BASE &to NUM &none &none &none &none
-        &none &none &none &none &none &none &kp K_MUTE &kp N7 &none &select_symbols &to NAV &to FN &none &none
+        &none &none &none &none &none &none &none &to FN &none &none &none &none
+        &none &none &none &none &none &none &to BASE &to ORIGIN &to NUM &to MOUSE &none &none
+        &none &none &none &none &none &none &kp K_MUTE &kp N9 &none &to ARROWS &to NAV &select_symbols &none &none
         &none &none &mo BT &none &none &none &none &none &none &none &none &none
     >;
 };

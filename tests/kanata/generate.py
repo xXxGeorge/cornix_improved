@@ -97,26 +97,29 @@ CASES = {
         [down(12, 240), down(19), down(20, 40), up(19), up(20), up(12)],
         tap(0x2F, 2)),
     "function-disables-symbol-combos": (
-        [down(40, 30), down(35, 30), up(35), up(40, 30), down(2), down(3, 40), up(2), up(3)],
+        [down(40, 30), down(7, 30), up(7), up(40, 30), down(2), down(3, 40), up(2), up(3)],
+        [press(0x1A), press(0x08), release(0x1A), release(0x08)]),
+    "origin-we-passthrough": (
+        select_layer(19) + [down(2), down(3, 40), up(2), up(3)],
         [press(0x1A), press(0x08), release(0x1A), release(0x08)]),
     "function-homerow-fkeys": (
         [down(43, 240), down(14), down(15, 40), up(14), up(15), up(43)],
         [press(0x3B), press(0x3C), release(0x3B), release(0x3C)]),
     "number-thumb-taps": (
-        select_layer(19) +
+        select_layer(20) +
         [down(41, 40), up(41), down(42, 40), up(42), down(43, 40), up(43),
          down(44, 40), up(44), down(45, 40), up(45), down(46, 40), up(46)],
         tap(0xE1) + tap(0x29) + tap(0x68) + tap(0x2A) + tap(0x2C) + tap(0xE5)),
-    "number-priority-over-function": (
-        select_layer(19) +
+    "number-function-hold": (
+        select_layer(20) +
         [down(43, 240), down(13, 30), up(13), up(43, 40), down(19, 30), up(19)],
-        tap(0x2D, 2) + tap(0x5C)),  # Number stays above Function
+        tap(0x3A) + tap(0x5C)),  # F1 while Function is held
     "number-priority-over-symbols": (
-        select_layer(19) +
+        select_layer(20) +
         [down(42, 240), down(13, 30), up(13), up(42, 40), down(19, 30), up(19)],
         tap(0x2D, 2) + tap(0x5C)),  # Number stays above Symbols
     "symbols-backspace-double-tap-no-caps-word": (
-        select_layer(33) +
+        select_layer(35) +
         [down(44, 30), up(44, 30), down(44, 30), up(44, 40)] +
         select_layer(18) + [down(1, 30), up(1)],
         tap(0x2A) + tap(0x2A) + tap(0x14)),
@@ -170,13 +173,16 @@ CASES.update({
 # Right encoder press is position 31. Enter layers using production controls.
 for name, prefix, suffix, code in [
     ("base", [], [], 0x27),
+    ("bt-arrows", select_layer(33), [], 0x1E),
+    ("origin", select_layer(19), [], 0x21),
+    ("mouse", select_layer(21), [], 0x23),
     ("arrows", [down(42,240)], [up(42)], 0x1E),
-    ("symbols", select_layer(33), [], 0x20),
+    ("symbols", select_layer(35), [], 0x20),
     ("navigation", select_layer(34), [], 0x1F),
-    ("function", select_layer(35), [], 0x21),
-    ("number", select_layer(19), [], 0x22),
-    ("fine", select_layer(34) + [down(22, 40)], [up(22)], 0x23),
-    ("bluetooth", [down(40, 40)], [up(40)], 0x24),
+    ("function", select_layer(7), [], 0x24),
+    ("number", select_layer(20), [], 0x22),
+    ("fine", select_layer(34) + [down(22, 40)], [up(22)], 0x25),
+    ("bluetooth", [down(40, 40)], [up(40)], 0x26),
 ]:
     CASES[f"right-encoder-{name}"] = (
         prefix + [down(31, 40), up(31)] + suffix, tap(code))
@@ -206,7 +212,7 @@ for name, prefix, suffix in [
         prefix+[down(23,30),up(23,30),down(23,30),up(23,220)]+suffix+
         [down(1,40),up(1),down(45,40),up(45),down(1,40),up(1)],
         [press(0x14,2),release(0x14)]+tap(0x2C)+tap(0x14))
-CASES["bt-symbols-entry"] = (select_layer(33)+[down(1,40),up(1)],tap(0x1E,2))
+CASES["bt-symbols-entry"] = (select_layer(35)+[down(1,40),up(1)],tap(0x1E,2))
 
 CASES.update({
     "arrows-semicolon-tab": (
@@ -216,10 +222,10 @@ CASES.update({
     "fine-release-restores-navigation": (
         [down(45,240),down(22,40),down(31,40),up(31),up(22),
          down(31,40),up(31),up(45),down(31,40),up(31)],
-        tap(0x23)+tap(0x1F)+tap(0x27)),
+        tap(0x25)+tap(0x1F)+tap(0x27)),
     "fine-navigation-released-first": (
         [down(45,240),down(22,40),up(45),down(31,40),up(31),
-         up(22),down(31,40),up(31)],tap(0x23)+tap(0x27)),
+         up(22),down(31,40),up(31)],tap(0x25)+tap(0x27)),
     "fine-bottom-row-is-text": (
         select_layer(34)+[down(22,40)]+
         [e for pos in (32,33,34,35,36) for e in (down(pos,40),up(pos))]+[up(22)],

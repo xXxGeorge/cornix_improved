@@ -9,22 +9,24 @@ Cornix 分体键盘的原生 ZMK 配置，按当前 Kanata 的逻辑字母位置
 | 编号 | 层 | 进入方式 |
 | --- | --- | --- |
 | 0 | Base | 默认；BT+H |
-| 1 | Arrows | 左中拇指长按，轻按仍为 Esc |
+| 1 | Arrows | 左中拇指长按，轻按仍为 Esc；BT+M |
 | 2 | Navigation | 右中拇指长按，轻按仍为 Space；原 Caps 位置长按；BT+逗号 |
-| 3 | Symbols | 同时激活 Arrows 与 Navigation，通常为双中拇指；BT+M |
-| 4 | Function | 原左手右侧拇指长按；BT+句号 |
-| 5 | Number | BT+J；原数字层 tap-dance |
-| 6 | Mouse Fine | Navigation 下按住 `;` |
-| 7 | Bluetooth and Layers | 按住原 BT 键（位置 40） |
+| 3 | Symbols | 同时激活 Arrows 与 Navigation，通常为双中拇指；BT+句号 |
+| 4 | Origin | BT+J，发送普通键码供 Kanata 接管 |
+| 5 | Number | BT+K；原数字层 tap-dance |
+| 6 | Mouse | BT+L，使用 Navigation 的鼠标键位和常速 |
+| 7 | Function | 左手右侧拇指长按；BT+U |
+| 8 | Mouse Fine | Navigation 或 Mouse 下按住 `;` |
+| 9 | Bluetooth and Layers | 按住原 BT 键（位置 40） |
 
-右旋钮按压输出当前层编号 `0`–`7`，使用普通数字键，受 Shift 等修饰键影响。左旋钮旋转调音量，右旋钮旋转滚动；其他拇指与外围键保留 Cornix 原绑定。
+右旋钮按压输出当前层编号 `0`–`9`，使用普通数字键，受 Shift 等修饰键影响。左旋钮旋转调音量，右旋钮旋转滚动；其他拇指与外围键保留 Cornix 原绑定。
 
-ZMK 优先使用编号较高的激活层。Symbols 使用原生条件层，松开左中拇指退回 Navigation，松开右中拇指退回 Arrows；全部松开回到 Base。BT+M 通过同时激活 Arrows 和 Navigation 固定进入 Symbols，BT+H 退出。原 Caps 入口也激活 Navigation，因此它与 Arrows 同时激活也会进入 Symbols。
+ZMK 优先使用编号较高的激活层。Symbols 使用原生条件层，松开左中拇指退回 Navigation，松开右中拇指退回 Arrows；全部松开回到 Base。BT+句号通过同时激活 Arrows 和 Navigation 固定进入 Symbols，BT+H 退出。原 Caps 入口也激活 Navigation，因此它与 Arrows 同时激活也会进入 Symbols。
 
 右中拇指在 Base 仍使用 200 ms balanced hold-tap；在 Arrows 中轻点右中拇指输入空格。保持左中拇指按住，再按右中拇指并敲下符号键，会立即按长按处理；只按住双拇指时，右键达到 150 ms 后进入 Symbols。原生实现不包含 Kanata 按物理键状态逐事件重路由的机制，极快的双拇指交错需实机核验。Number 和 Function 等高层仍按原优先级覆盖较低层；Number 下请使用 BT 选择其他主层。
 
 <details>
-<summary>展开全部 8 层键位图</summary>
+<summary>展开全部 10 层键位图</summary>
 
 ![全部键位层](images/keymap/layers.svg)
 
@@ -75,11 +77,13 @@ Kanata 动态绕过空闲保护、已激活修饰键时改变 HRM 判定的逻�
 
 ### 蓝牙
 
-按住 BT 键：左侧位置 38/24/12 选择蓝牙 0/1/2；H/J/M/逗号/句号选择 Base/Number/Symbols/Navigation/Function。电脑同时运行 Kanata 时，继续排除 Cornix，避免二次映射：
+按住 BT 键，左侧位置 38、24、12 分别选择蓝牙配置 0、1、2。右侧按 Number 九宫格选层，H 为 0，M / 逗号 / 句号为 1–3，J / K / L 为 4–6，U 为 7。
 
-```lisp
-macos-dev-names-exclude ("Cornix")
-```
+### Origin 与 Kanata
+
+按 BT+J 进入 Origin，按 BT+H 返回 Base。Origin 的字母区直接发送 QWERTY，上三行最右键分别为反斜杠、Enter、Right Shift。左侧底排从最左向右依次为 Left Control、Left Option、BT 层入口。右侧三个外围键从内向外为 Right Command、Right Option、Right Control。左手三个拇指从左到右为 Left Shift、Left Command、F13，右手为 Backspace、Space、Right Shift，均在按下时直接生效。
+
+使用 Origin 时，请让 Kanata 接收 Cornix，并使用与上述物理键码对应的配置。如果配置中有 `macos-dev-names-exclude ("Cornix")`，需要先调整该排除规则。切层不会改变设备名称；回到原生 ZMK 映射时，请让 Kanata 对 Cornix 直通或恢复排除，以免重复映射。
 
 ## 构建与刷写
 

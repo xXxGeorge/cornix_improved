@@ -105,12 +105,12 @@
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &scroll_y>;
         };
         layer4 {
-            display-name = "Function";
+            display-name = "Origin";
             bindings = <
-                &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans
-                &kp F12                  &kp F1                   &kp F2                   &kp F3                   &kp F4                   &kp F5                   &kp F6                   &kp F7                   &kp F8                   &kp F9                   &kp F10                  &kp F11
-                &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &kp N4                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans
-                &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans
+                &kp TAB                  &kp Q                    &kp W                    &kp E                    &kp R                    &kp T                    &kp Y                    &kp U                    &kp I                    &kp O                    &kp P                    &kp BSLH
+                &kp CAPSLOCK             &kp A                    &kp S                    &kp D                    &kp F                    &kp G                    &kp H                    &kp J                    &kp K                    &kp L                    &kp SEMI                 &kp RET
+                &kp LSHFT                &kp Z                    &kp X                    &kp C                    &kp V                    &kp B                    &kp K_MUTE               &kp N4                   &kp N                    &kp M                    &kp COMMA                &kp DOT                  &kp FSLH                 &kp RSHFT
+                &kp LCTRL                &kp LALT                 &mo BT                   &kp LSHFT                &kp LGUI                 &kp F13                  &kp BSPC                 &kp SPACE                &kp RSHFT                &kp RGUI                 &kp RALT                 &kp RCTRL
             >;
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &scroll_y>;
         };
@@ -126,7 +126,7 @@
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &scroll_y>;
         };
         layer6 {
-            display-name = "Mouse Fine";
+            display-name = "Mouse";
             bindings = <
                 &trans                   &kp LS(TAB)              &mkp MB2                 &kscroll MOVE_Y(-100)    &mkp MB1                 &kp T                    &kp HOME                 &kp PG_DN                &kp PG_UP                &kp END                  &kp P                    &trans
                 &trans                   &kp TAB                  &kscroll MOVE_X(-100)    &kscroll MOVE_Y(100)     &kscroll MOVE_X(100)     &kp G                    &mmv MOVE_X(-1200)       &mmv MOVE_Y(800)         &mmv MOVE_Y(-800)        &mmv MOVE_X(1200)        &mo MOUSE_FINE           &trans
@@ -136,11 +136,31 @@
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &scroll_y>;
         };
         layer7 {
+            display-name = "Function";
+            bindings = <
+                &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans
+                &kp F12                  &kp F1                   &kp F2                   &kp F3                   &kp F4                   &kp F5                   &kp F6                   &kp F7                   &kp F8                   &kp F9                   &kp F10                  &kp F11
+                &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &kp N7                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans
+                &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans
+            >;
+            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &scroll_y>;
+        };
+        layer8 {
+            display-name = "Mouse Fine";
+            bindings = <
+                &trans                   &kp LS(TAB)              &mkp MB2                 &kscroll MOVE_Y(-100)    &mkp MB1                 &kp T                    &kp HOME                 &kp PG_DN                &kp PG_UP                &kp END                  &kp P                    &trans
+                &trans                   &kp TAB                  &kscroll MOVE_X(-100)    &kscroll MOVE_Y(100)     &kscroll MOVE_X(100)     &kp G                    &mmv MOVE_X(-1200)       &mmv MOVE_Y(800)         &mmv MOVE_Y(-800)        &mmv MOVE_X(1200)        &mo MOUSE_FINE           &trans
+                &trans                   &kp LG(Z)                &kp LG(X)                &kp LG(C)                &kp LG(V)                &kp B                    &trans                   &kp N8                   &kp N                    &kp M                    &kp COMMA                &kp DOT                  &kp FSLH                 &trans
+                &trans                   &trans                   &trans                   &trans                   &mo ARROWS               &trans                   &trans                   &nav_space NAV SPACE     &trans                   &trans                   &trans                   &trans
+            >;
+            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &scroll_y>;
+        };
+        layer9 {
             display-name = "Bluetooth and Layers";
             bindings = <
-                &none                    &none                    &none                    &none                    &none                    &none                    &none                    &none                    &none                    &none                    &none                    &none
-                &bt BT_SEL 2             &none                    &none                    &none                    &none                    &none                    &to BASE                 &to NUM                  &none                    &none                    &none                    &none
-                &bt BT_SEL 1             &none                    &none                    &none                    &none                    &none                    &kp K_MUTE               &kp N7                   &none                    &select_symbols          &to NAV                  &to FN                   &none                    &none
+                &none                    &none                    &none                    &none                    &none                    &none                    &none                    &to FN                   &none                    &none                    &none                    &none
+                &bt BT_SEL 2             &none                    &none                    &none                    &none                    &none                    &to BASE                 &to ORIGIN               &to NUM                  &to MOUSE                &none                    &none
+                &bt BT_SEL 1             &none                    &none                    &none                    &none                    &none                    &kp K_MUTE               &kp N9                   &none                    &to ARROWS               &to NAV                  &select_symbols          &none                    &none
                 &bt BT_SEL 0             &none                    &mo BT                   &none                    &none                    &none                    &none                    &none                    &none                    &none                    &none                    &none
             >;
 

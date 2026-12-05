@@ -19,7 +19,7 @@ count = len(re.findall(r"\bRC\(", mapping))
 assert count == 50, f"Review migration: physical layout now has {count} positions"
 
 layers = re.findall(r"layer(\d+)\s*\{(.*?)\n\s*\};", keymap, re.S)
-assert [int(n) for n, _ in layers] == list(range(8))
+assert [int(n) for n, _ in layers] == list(range(10))
 for number, body in layers:
     bindings = re.search(r"\bbindings\s*=\s*<(.*?)>;", body, re.S).group(1)
     assert bindings.count("&") == count, f"Layer {number} has wrong binding count"
@@ -27,7 +27,7 @@ for number, body in layers:
 # Layer order determines precedence; validate names and symbolic IDs together.
 expected_layers = [
     ("BASE", "Base"), ("ARROWS", "Arrows"), ("NAV", "Navigation"), ("SYM", "Symbols"),
-    ("FN", "Function"), ("NUM", "Number"), ("MOUSE_FINE", "Mouse Fine"),
+    ("ORIGIN", "Origin"), ("NUM", "Number"), ("MOUSE", "Mouse"), ("FN", "Function"), ("MOUSE_FINE", "Mouse Fine"),
     ("BT", "Bluetooth and Layers"),
 ]
 timing = (ROOT / "config/includes/kanata-timing.h").read_text()
@@ -39,6 +39,9 @@ for (number, body), (symbol, name) in zip(layers, expected_layers):
     assert re.search(rf"^#define {symbol} {number}$", timing, re.M)
     layer_keys[symbol] = [v.strip() for v in re.findall(
         r"&[^&]+", re.search(r"\bbindings\s*=\s*<(.*?)>;", body, re.S)[1])]
+assert all(k.startswith("&kp ") or (i == 40 and k == "&mo BT") for i, k in enumerate(layer_keys["ORIGIN"]))
+assert layer_keys["ORIGIN"][38:41] == ["&kp LCTRL", "&kp LALT", "&mo BT"]
+assert layer_keys["ORIGIN"][42] == "&kp LGUI"
 assert layer_keys["ARROWS"][23] == layer_keys["SYM"][23] == "&word"
 assert "bindings = <&kp CAPSLOCK>, <&caps_word>;" in behaviors
 assert "if-layers = <ARROWS NAV>; then-layer = <SYM>;" in keymap
@@ -49,8 +52,8 @@ assert layer_keys["NAV"][36] == "&kp FSLH"
 assert layer_keys["ARROWS"][22] == "&kp TAB"
 assert all(a == b for i, (a, b) in enumerate(zip(layer_keys["NAV"], layer_keys["MOUSE_FINE"])) if i != 31), "Fine must retain Navigation bindings"
 assert layer_keys["NAV"][22:24] == ["&mo MOUSE_FINE", "&trans"]
-assert [layer_keys["BT"][i] for i in (18,19,33,34,35)] == [
-    "&to BASE", "&to NUM", "&select_symbols", "&to NAV", "&to FN"]
+assert [layer_keys["BT"][i] for i in (18,33,34,35,19,20,21,7)] == [
+    "&to BASE", "&to ARROWS", "&to NAV", "&select_symbols", "&to ORIGIN", "&to NUM", "&to MOUSE", "&to FN"]
 assert layer_keys["NAV"][18:22] == [
     "&mmv MOVE_X(-1200)", "&mmv MOVE_Y(800)",
     "&mmv MOVE_Y(-800)", "&mmv MOVE_X(1200)"]
