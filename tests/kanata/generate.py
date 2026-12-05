@@ -227,6 +227,14 @@ CASES.update({
 })
 
 
+CASES["arrows-formula-with-space"] = (
+    [down(42,240), down(1,30), up(1), down(45,40), up(45),
+     down(2,40), up(2), up(42)], tap(0x1E)+tap(0x2C)+tap(0x1F))
+CASES["arrows-immediate-symbol-and-return"] = (
+    [down(42,240), down(45,20), down(1,30), up(1), up(45),
+     down(1,30), up(1), up(42)], tap(0x1E,2)+tap(0x1E))
+
+
 def main():
     # Remove obsolete generated fixtures after a case is renamed. Preserve
     # downloaded build logs and any other files in the same directories.

@@ -21,7 +21,7 @@ Cornix 分体键盘的原生 ZMK 配置，按当前 Kanata 的逻辑字母位置
 
 ZMK 优先使用编号较高的激活层。Symbols 使用原生条件层，松开左中拇指退回 Navigation，松开右中拇指退回 Arrows；全部松开回到 Base。BT+M 通过同时激活 Arrows 和 Navigation 固定进入 Symbols，BT+H 退出。原 Caps 入口也激活 Navigation，因此它与 Arrows 同时激活也会进入 Symbols。
 
-右中拇指在 Base 仍使用 200 ms balanced hold-tap；已进入 Arrows 后再按右中拇指会直接激活 Navigation。原生实现不包含 Kanata 按物理键状态逐事件重路由的机制，极快的双拇指交错需实机核验。Number 和 Function 等高层仍按原优先级覆盖较低层；Number 下请使用 BT 选择其他主层。
+右中拇指在 Base 仍使用 200 ms balanced hold-tap；在 Arrows 中轻点右中拇指输入空格。保持左中拇指按住，再按右中拇指并敲下符号键，会立即按长按处理；只按住双拇指时，右键达到 150 ms 后进入 Symbols。原生实现不包含 Kanata 按物理键状态逐事件重路由的机制，极快的双拇指交错需实机核验。Number 和 Function 等高层仍按原优先级覆盖较低层；Number 下请使用 BT 选择其他主层。
 
 <details>
 <summary>展开全部 8 层键位图</summary>
@@ -82,6 +82,9 @@ macos-dev-names-exclude ("Cornix")
 ```
 
 ## 构建与刷写
+
+推送固件配置后会直接编译。需要运行原生按键事件回归测试时，在 GitHub 的 **Actions → Native ZMK event regression tests → Run workflow** 选择分支并运行。运行详情的 Artifacts 中可下载 `keymap-test-logs`。首次使用时请先将该工作流提交到默认分支。
+
 
 本仓库同时包含配置和 Cornix 板级模块。[config/west.yml](config/west.yml) 声明 ZMK 与模块依赖，[build.yaml](build.yaml) 声明构建目标。当前基线为 **ZMK `main` / Zephyr 4.1**；依赖跟随 manifest 中的分支，并未固定到单一提交。
 

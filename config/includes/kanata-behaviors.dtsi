@@ -44,6 +44,13 @@
             hold-trigger-key-positions = <KEYS_L THUMBS>;
             hold-trigger-on-release;
         };
+        arrow_space: arrows_space {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            bindings = <&mo>, <&kp>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <150>;
+        };
         func_f13: function_f13 {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
