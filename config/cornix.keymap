@@ -33,6 +33,10 @@
 };
 
 / {
+    conditional_layers {
+        compatible = "zmk,conditional-layers";
+        dual_thumbs { if-layers = <ARROWS NAV>; then-layer = <SYM>; };
+    };
     /* Separate key scrolling from the encoder's existing &msc behavior.
      * 100 units/s * 90 ms = 9; scale by 1/3 for exactly 3 per tick.
      */
@@ -65,68 +69,78 @@
             bindings = <
                 &kp TAB                  &kp Q                    &kp W                    &kp E                    &kp R                    &kp T                    &kp Y                    &kp U                    &kp I                    &kp O                    &kp P                    &kp BSPC
                 &nav_esc NAV ESC         &hm_l LALT A             &hm_l LCTRL S            &hm_l LSHFT D            &hm_l LGUI F             &kp G                    &kp H                    &hm_r RGUI J             &hm_r RSHFT K            &hm_r RCTRL L            &hm_r RALT SEMI          &kp RET
-                &kp LSHFT                &kp Z                    &kp X                    &kp C                    &kp V                    &kp B                    &kp K_MUTE               &kp N0                 &kp N                    &kp M                    &kp COMMA                &kp DOT                  &kp FSLH                 &kp RSHFT
-                &kp LCTRL                &td_num                  &mo BT                   &kp LSHFT                &sym_esc SYM ESC         &func_f13 FN F13         &kp BSPC                 &nav_space NAV SPACE     &kp RSHFT                &kp LEFT                 &kp DOWN                 &kp RIGHT
+                &kp LSHFT                &kp Z                    &kp X                    &kp C                    &kp V                    &kp B                    &kp K_MUTE               &kp N0                   &kp N                    &kp M                    &kp COMMA                &kp DOT                  &kp FSLH                 &kp RSHFT
+                &kp LCTRL                &td_num                  &mo BT                   &kp LSHFT                &sym_esc ARROWS ESC      &func_f13 FN F13         &kp BSPC                 &nav_space NAV SPACE     &kp RSHFT                &kp LEFT                 &kp DOWN                 &kp RIGHT
             >;
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &scroll_y>;
         };
         layer1 {
-            display-name = "Symbols";
+            display-name = "Arrows";
             bindings = <
-                &kp TILDE                &kp EXCL                 &kp AT                   &kp HASH                 &kp DLLR                 &kp PRCNT                &kp CARET                &kp AMPS                 &kp ASTERISK             &kp LPAR                 &kp RPAR                 &trans
-                &nav_esc NAV ESC         &kp N1                   &kp N2                   &kp N3                   &kp N4                   &kp N5                   &kp N6                   &kp N7                   &kp N8                   &kp N9                   &kp N0                   &kp F13
-                &kp GRAVE                &kp TILDE                &kp GRAVE                &kp LBKT                 &kp RBKT                 &kp DQT                  &trans                   &kp N1                   &kp LBRC                 &kp RBRC                 &kp COMMA                &kp DOT                  &kp FSLH                 &trans
-                &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &kp RSHFT                &trans                   &trans                   &trans                   &trans
+                &kp TILDE                &kp N1                   &kp N2                   &kp N3                   &kp N4                   &kp N5                   &kp N6                   &kp N7                   &kp N8                   &kp N9                   &kp N0                   &trans
+                &nav_esc NAV ESC         &kp TILDE                &kp GRAVE                &kp LSHFT                &kp RSHFT                &kp ESC                  &kp LEFT                 &kp DOWN                 &kp UP                   &kp RIGHT                &kp TAB                  &word
+                &kp GRAVE                &kp Z                    &kp X                    &kp C                    &kp V                    &kp B                    &trans                   &kp N1                   &kp N                    &kp M                    &kp COMMA                &kp DOT                  &kp FSLH                 &trans
+                &trans                   &trans                   &trans                   &trans                   &sym_esc ARROWS ESC      &trans                   &trans                   &mo NAV                  &trans                   &trans                   &trans                   &trans
             >;
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &scroll_y>;
         };
         layer2 {
             display-name = "Navigation";
             bindings = <
-                &trans                   &kp LS(TAB)              &mkp MB2                 &kscroll MOVE_Y(-100)    &mkp MB1                 &trans                   &kp HOME                 &kp PG_DN                &kp PG_UP                &kp END                  &trans                   &trans
-                &trans                   &kp TAB                  &kscroll MOVE_X(-100)    &kscroll MOVE_Y(100)     &kscroll MOVE_X(100)     &trans                   &kp LEFT                 &kp DOWN                 &kp UP                   &kp RIGHT                &trans                   &trans
-                &trans                   &kp LG(Z)                &kp LG(X)                &kp LG(C)                &kp LG(V)                &trans                   &trans                   &kp N2                   &mmv MOVE_X(-1200)       &mmv MOVE_Y(800)         &mmv MOVE_Y(-800)        &mmv MOVE_X(1200)        &mo MOUSE_FINE           &trans
-                &trans                   &trans                   &trans                   &trans                   &kp LSHFT                &trans                   &trans                   &nav_space NAV SPACE     &trans                   &trans                   &trans                   &trans
+                &trans                   &kp LS(TAB)              &mkp MB2                 &kscroll MOVE_Y(-100)    &mkp MB1                 &kp T                    &kp HOME                 &kp PG_DN                &kp PG_UP                &kp END                  &kp P                    &trans
+                &trans                   &kp TAB                  &kscroll MOVE_X(-100)    &kscroll MOVE_Y(100)     &kscroll MOVE_X(100)     &kp G                    &mmv MOVE_X(-1200)       &mmv MOVE_Y(800)         &mmv MOVE_Y(-800)        &mmv MOVE_X(1200)        &mo MOUSE_FINE           &trans
+                &trans                   &kp LG(Z)                &kp LG(X)                &kp LG(C)                &kp LG(V)                &kp B                    &trans                   &kp N2                   &kp N                    &kp M                    &kp COMMA                &kp DOT                  &kp FSLH                 &trans
+                &trans                   &trans                   &trans                   &trans                   &mo ARROWS               &trans                   &trans                   &nav_space NAV SPACE     &trans                   &trans                   &trans                   &trans
             >;
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &scroll_y>;
         };
         layer3 {
-            display-name = "Function";
+            display-name = "Symbols";
             bindings = <
-                &trans               &trans               &trans               &trans               &trans               &trans               &trans               &trans               &trans               &trans               &trans               &trans
-                &kp F12              &kp F1               &kp F2               &kp F3               &kp F4               &kp F5               &kp F6               &kp F7               &kp F8               &kp F9               &kp F10              &kp F11
-                &trans               &trans               &trans               &trans               &trans               &trans               &trans               &kp N3               &trans               &trans               &trans               &trans               &trans               &trans
-                &trans               &trans               &trans               &trans               &trans               &trans               &trans               &trans               &trans               &trans               &trans               &trans
+                &kp TILDE                &kp EXCL                 &kp AT                   &kp HASH                 &kp DLLR                 &kp PRCNT                &kp CARET                &kp AMPS                 &kp ASTERISK             &kp LPAR                 &kp RPAR                 &trans
+                &nav_esc NAV ESC         &kp TILDE                &kp GRAVE                &kp LSHFT                &kp RSHFT                &kp ESC                  &kp LEFT                 &kp DOWN                 &kp UP                   &kp RIGHT                &kp RPAR                 &word
+                &kp GRAVE                &kp Z                    &kp X                    &kp C                    &kp V                    &kp B                    &trans                   &kp N3                   &kp N                    &kp M                    &kp COMMA                &kp DOT                  &kp FSLH                 &trans
+                &trans                   &trans                   &trans                   &trans                   &mo ARROWS               &trans                   &trans                   &mo NAV                  &trans                   &trans                   &trans                   &trans
             >;
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &scroll_y>;
         };
         layer4 {
+            display-name = "Function";
+            bindings = <
+                &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans
+                &kp F12                  &kp F1                   &kp F2                   &kp F3                   &kp F4                   &kp F5                   &kp F6                   &kp F7                   &kp F8                   &kp F9                   &kp F10                  &kp F11
+                &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &kp N4                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans
+                &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans                   &trans
+            >;
+            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &scroll_y>;
+        };
+        layer5 {
             display-name = "Number";
             bindings = <
-                &none                &none                &none                &none                &none                &none                &kp LS(N2)           &kp KP_N7            &kp KP_N8            &kp KP_N9            &none                &none
-                &nav_esc NAV ESC     &kp LS(MINUS)        &kp MINUS            &kp LS(EQUAL)        &kp EQUAL            &none                &kp KP_N0            &kp KP_NUMBER_4      &kp KP_NUMBER_5      &kp KP_N6            &kp DOT              &none
-                &none                &none                &none                &none                &none                &none                &kp K_MUTE           &kp N4      &kp LS(MINUS)        &kp KP_N1            &kp KP_N2            &kp KP_N3            &none                &none
-                &none                &none                &mo BT               &kp LSHFT            &sym_esc SYM ESC     &func_f13 FN F13              &kp BSPC              &kp SPACE            &kp RSHFT            &none                &none                &none
+                &none                    &none                    &none                    &none                    &none                    &none                    &kp LS(N2)               &kp KP_N7                &kp KP_N8                &kp KP_N9                &none                    &none
+                &nav_esc NAV ESC         &kp LS(MINUS)            &kp MINUS                &kp LS(EQUAL)            &kp EQUAL                &none                    &kp KP_N0                &kp KP_NUMBER_4          &kp KP_NUMBER_5          &kp KP_N6                &kp DOT                  &none
+                &none                    &none                    &none                    &none                    &none                    &none                    &kp K_MUTE               &kp N5                   &kp LS(MINUS)            &kp KP_N1                &kp KP_N2                &kp KP_N3                &none                    &none
+                &none                    &none                    &mo BT                   &kp LSHFT                &sym_esc SYM ESC         &func_f13 FN F13         &kp BSPC                 &kp SPACE                &kp RSHFT                &none                    &none                    &none
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &scroll_y>;
         };
-        layer5 {
+        layer6 {
             display-name = "Mouse Fine";
             bindings = <
-                &trans                   &kp LS(TAB)              &mkp MB2                 &kscroll MOVE_Y(-100)    &mkp MB1                 &trans                   &kp HOME                 &kp PG_DN                &kp PG_UP                &kp END                  &trans                   &trans
-                &trans                   &kp TAB                  &kscroll MOVE_X(-100)    &kscroll MOVE_Y(100)     &kscroll MOVE_X(100)     &trans                   &kp LEFT                 &kp DOWN                 &kp UP                   &kp RIGHT                &trans                   &trans
-                &trans                   &kp LG(Z)                &kp LG(X)                &kp LG(C)                &kp LG(V)                &trans                   &trans                   &kp N5                   &mmv MOVE_X(-1200)       &mmv MOVE_Y(800)         &mmv MOVE_Y(-800)        &mmv MOVE_X(1200)        &mo MOUSE_FINE           &trans
-                &trans                   &trans                   &trans                   &trans                   &kp LSHFT                &trans                   &trans                   &nav_space NAV SPACE     &trans                   &trans                   &trans                   &trans
+                &trans                   &kp LS(TAB)              &mkp MB2                 &kscroll MOVE_Y(-100)    &mkp MB1                 &kp T                    &kp HOME                 &kp PG_DN                &kp PG_UP                &kp END                  &kp P                    &trans
+                &trans                   &kp TAB                  &kscroll MOVE_X(-100)    &kscroll MOVE_Y(100)     &kscroll MOVE_X(100)     &kp G                    &mmv MOVE_X(-1200)       &mmv MOVE_Y(800)         &mmv MOVE_Y(-800)        &mmv MOVE_X(1200)        &mo MOUSE_FINE           &trans
+                &trans                   &kp LG(Z)                &kp LG(X)                &kp LG(C)                &kp LG(V)                &kp B                    &trans                   &kp N6                   &kp N                    &kp M                    &kp COMMA                &kp DOT                  &kp FSLH                 &trans
+                &trans                   &trans                   &trans                   &trans                   &mo ARROWS               &trans                   &trans                   &nav_space NAV SPACE     &trans                   &trans                   &trans                   &trans
             >;
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &scroll_y>;
         };
-        layer6 {
+        layer7 {
             display-name = "Bluetooth and Layers";
             bindings = <
                 &none                    &none                    &none                    &none                    &none                    &none                    &none                    &none                    &none                    &none                    &none                    &none
                 &bt BT_SEL 2             &none                    &none                    &none                    &none                    &none                    &to BASE                 &to NUM                  &none                    &none                    &none                    &none
-                &bt BT_SEL 1             &none                    &none                    &none                    &none                    &none                    &kp K_MUTE               &kp N6                &none                    &to SYM                  &to NAV                  &to FN                   &none                    &none
+                &bt BT_SEL 1             &none                    &none                    &none                    &none                    &none                    &kp K_MUTE               &kp N7                   &none                    &select_symbols          &to NAV                  &to FN                   &none                    &none
                 &bt BT_SEL 0             &none                    &mo BT                   &none                    &none                    &none                    &none                    &none                    &none                    &none                    &none                    &none
             >;
 

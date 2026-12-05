@@ -8,30 +8,30 @@
         require-prior-idle-ms = <COMBO_IDLE>; };
 #define LAYER_COMBO(name, keys, action, term) \
     name { key-positions = <keys>; bindings = <action>; \
-        layers = <SYM NAV>; timeout-ms = <term>; };
+        layers = <ARROWS SYM NAV>; timeout-ms = <term>; };
 
 / {
     combos {
         compatible = "zmk,combos";
-        BASE_COMBO(quote, LT3 LT2, &kp SQT, BASE_TOP_COMBO_TERM)
-        BASE_COMBO(backslash, LT2 LT1, &kp BSLH, BASE_TOP_COMBO_TERM)
+        BASE_COMBO(quote, LT3 LT2, &kp UNDER, BASE_TOP_COMBO_TERM)
+        BASE_COMBO(backslash, LT2 LT1, &kp EQUAL, BASE_TOP_COMBO_TERM)
         BASE_COMBO(enter, LT3 LT2 LT1, &kp RET, BASE_TOP_COMBO_TERM)
-        BASE_COMBO(bracket_left, RT1 RT2, &kp LBKT, BASE_TOP_COMBO_TERM)
-        BASE_COMBO(bracket_right, RT2 RT3, &kp RBKT, BASE_TOP_COMBO_TERM)
+        BASE_COMBO(bracket_left, RT1 RT2, &kp PLUS, BASE_TOP_COMBO_TERM)
+        BASE_COMBO(bracket_right, RT2 RT3, &kp MINUS, BASE_TOP_COMBO_TERM)
         BASE_COMBO(leader, RT1 RT2 RT3, &kp F13, BASE_TOP_COMBO_TERM)
-        BASE_COMBO(underscore, LM3 LM2, &hc_l LC(LSHFT) UNDER, COMBO_TERM)
-        BASE_COMBO(equal, LM2 LM1, &hc_l LG(LSHFT) EQUAL, COMBO_TERM)
-        BASE_COMBO(plus, RM1 RM2, &hc_r RG(RSHFT) PLUS, COMBO_TERM)
-        BASE_COMBO(minus, RM2 RM3, &hc_r RC(RSHFT) MINUS, COMBO_TERM)
-        LAYER_COMBO(double_quote, LT3 LT2, &kp DQT, LAYER_TOP_COMBO_TERM)
-        LAYER_COMBO(pipe, LT2 LT1, &kp PIPE, LAYER_TOP_COMBO_TERM)
+        BASE_COMBO(underscore, LM3 LM2, &hc_l LC(LSHFT) SQT, COMBO_TERM)
+        BASE_COMBO(equal, LM2 LM1, &hc_l LG(LSHFT) BSLH, COMBO_TERM)
+        BASE_COMBO(plus, RM1 RM2, &hc_r RG(RSHFT) LBKT, COMBO_TERM)
+        BASE_COMBO(minus, RM2 RM3, &hc_r RC(RSHFT) RBKT, COMBO_TERM)
+        LAYER_COMBO(double_quote, LT3 LT2, &kp UNDER, LAYER_TOP_COMBO_TERM)
+        LAYER_COMBO(pipe, LT2 LT1, &kp EQUAL, LAYER_TOP_COMBO_TERM)
         LAYER_COMBO(layer_enter, LT3 LT2 LT1, &kp RET, LAYER_TOP_COMBO_TERM)
-        LAYER_COMBO(brace_left, RT1 RT2, &kp LBRC, LAYER_TOP_COMBO_TERM)
-        LAYER_COMBO(brace_right, RT2 RT3, &kp RBRC, LAYER_TOP_COMBO_TERM)
+        LAYER_COMBO(brace_left, RT1 RT2, &kp PLUS, LAYER_TOP_COMBO_TERM)
+        LAYER_COMBO(brace_right, RT2 RT3, &kp MINUS, LAYER_TOP_COMBO_TERM)
         LAYER_COMBO(layer_leader, RT1 RT2 RT3, &kp F13, LAYER_TOP_COMBO_TERM)
-        LAYER_COMBO(number_underscore, LM3 LM2, &kp UNDER, COMBO_TERM)
-        LAYER_COMBO(number_equal, LM2 LM1, &kp EQUAL, COMBO_TERM)
-        LAYER_COMBO(number_plus, RM1 RM2, &kp PLUS, COMBO_TERM)
-        LAYER_COMBO(number_minus, RM2 RM3, &kp MINUS, COMBO_TERM)
+        LAYER_COMBO(number_underscore, LM3 LM2, &kp DQT, COMBO_TERM)
+        LAYER_COMBO(number_equal, LM2 LM1, &kp PIPE, COMBO_TERM)
+        LAYER_COMBO(number_plus, RM1 RM2, &kp LBRC, COMBO_TERM)
+        LAYER_COMBO(number_minus, RM2 RM3, &kp RBRC, COMBO_TERM)
     };
 };
